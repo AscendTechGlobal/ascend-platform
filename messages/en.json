@@ -38,21 +38,16 @@
     "menuTitle": "Navigation Menu"
   },
   "hero": {
-    "badge": "Global Tech Partner",
-    "title": "Ascend",
-    "titleHighlight": "Tech Global",
-    "subtitle": "Strategy, software and senior execution for companies that need to modernize, convert better and grow with confidence.",
-    "description": "Ascend Tech Global turns ambition into a mature digital operation, with elegant solutions built for performance, trust and sustainable growth.",
-    "cta": "Request Assessment",
-    "ctaSecondary": "View Portfolio",
-    "trustLabel": "Consultative delivery with product, business and scale vision.",
-    "trustDescription": "Clearer positioning, stronger authority and a more direct path to conversion.",
-    "stat1Value": "50+",
-    "stat1Label": "Projects",
-    "stat2Value": "30+",
-    "stat2Label": "Clients",
-    "stat3Value": "5+",
-    "stat3Label": "Years"
+    "badge": "Software Engineering & Digital Solutions",
+    "title": "Software Engineering, Cybersecurity & AI for",
+    "titleHighlight": "High Performance.",
+    "subtitle": "We engineer custom software, private artificial intelligence, and cybersecurity solutions for businesses seeking efficiency, security, and scale.",
+    "description": "Process automation, enterprise systems, and advanced cybersecurity with strategic vision and real impact.",
+    "cta": "Talk on WhatsApp Now",
+    "ctaSecondary": "View Cases & Portfolio",
+    "bullet1": "Custom Software Systems",
+    "bullet2": "Ascend Sentinel (Cybersecurity)",
+    "bullet3": "Private Artificial Intelligence"
   },
   "problemSolution": {
     "problemEyebrow": "The Challenge",

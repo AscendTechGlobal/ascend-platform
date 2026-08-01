@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
@@ -92,34 +91,7 @@
   --gradient-text: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
 }
 
-.dark {
-  --background: #0B0F14;
-  --foreground: #f4f4f5;
-  --card: rgba(13, 15, 27, 0.8);
-  --card-foreground: #ffffff;
-  --popover: rgba(9, 10, 20, 0.94);
-  --popover-foreground: #ffffff;
-  --primary: #3B82F6;
-  --primary-foreground: #ffffff;
-  --secondary: rgba(255, 255, 255, 0.06);
-  --secondary-foreground: #ffffff;
-  --muted: rgba(255, 255, 255, 0.05);
-  --muted-foreground: #a1a1aa;
-  --accent: #b45309;
-  --accent-foreground: #ffffff;
-  --destructive: #ef4444;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.06);
-  --ring: rgba(59, 130, 246, 0.45);
-  --sidebar: rgba(8, 10, 18, 0.96);
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: #3B82F6;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: rgba(255, 255, 255, 0.06);
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: rgba(255, 255, 255, 0.08);
-  --sidebar-ring: rgba(59, 130, 246, 0.45);
-}
+
 
 @layer base {
   * {
@@ -131,6 +103,11 @@
     @apply font-sans;
     scroll-behavior: smooth;
     background: #0B0F14;
+  }
+
+  :focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 3px;
   }
 
   body {
@@ -173,6 +150,13 @@
     background: rgba(59, 130, 246, 0.28);
     color: #ffffff;
   }
+}
+
+.skip-link { position: fixed; left: 1rem; top: -5rem; z-index: 100; border-radius: .75rem; background: #fff; color: #0b0f14; padding: .75rem 1rem; font-weight: 700; }
+.skip-link:focus { top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }
 
 .space-bg {
@@ -534,11 +518,4 @@
   }
 }
 
-.animate-float,
-.animate-orbit,
-.animate-pulse-ring,
-.animate-glow-pulse {
-  animation: none !important;
-}
 
-.eyebrow { display: none !important; }

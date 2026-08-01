@@ -2,24 +2,26 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { createClient } from '@/lib/supabase/server'
 import { Link } from '@/i18n/navigation'
 import { ArrowLeft, ExternalLink, ChevronRight } from 'lucide-react'
+import { projects } from '@/data/projects'
 import type { Project } from '@/types'
+import { locales } from '@/i18n/routing'
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>
 }
 
-async function getProject(slug: string): Promise<Project | null> {
-  const supabase = await createClient()
-  const { data } = await supabase
-    .from('projects')
-    .select('*')
-    .eq('slug', slug)
-    .eq('published', true)
-    .single()
-  return data
+export function generateStaticParams() {
+  return locales.flatMap((locale) =>
+    projects
+      .filter((p) => p.published)
+      .map((p) => ({ locale, slug: p.slug }))
+  )
+}
+
+function getProject(slug: string): Project | null {
+  return projects.find((p) => p.slug === slug && p.published) ?? null
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

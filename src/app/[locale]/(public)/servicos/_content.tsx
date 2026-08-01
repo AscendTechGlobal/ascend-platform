@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { useLocale } from 'next-intl'
 import { motion, AnimatePresence, type Variants } from 'framer-motion'
 import { Link } from '@/i18n/navigation'
@@ -184,6 +184,7 @@ const baseFaqs = [
 
 function FaqItem({ question, answer }: { question: string; answer: string }) {
   const [open, setOpen] = useState(false)
+  const id = useId()
   return (
     <div
       className="rounded-xl overflow-hidden transition-all duration-300"
@@ -195,6 +196,8 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-controls={id}
         className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left"
       >
         <span className="text-sm font-semibold text-white">{question}</span>
@@ -208,6 +211,8 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
         {open && (
           <motion.div
             key="faq-body"
+            id={id}
+            role="region"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}

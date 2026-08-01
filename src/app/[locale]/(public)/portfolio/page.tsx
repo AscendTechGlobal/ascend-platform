@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
-import { createClient } from '@/lib/supabase/server'
 import PortfolioContent from './_content'
-import type { Project } from '@/types'
+import { projects } from '@/data/projects'
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -52,13 +51,9 @@ export default async function PortfolioPage({
   const { locale } = await params
   setRequestLocale(locale)
 
-  const supabase = await createClient()
-  const { data } = await supabase
-    .from('projects')
-    .select('*')
-    .eq('published', true)
-    .order('featured', { ascending: false })
-    .order('created_at', { ascending: false })
+  const publishedProjects = projects
+    .filter((p) => p.published)
+    .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0))
 
-  return <PortfolioContent projects={(data ?? []) as Project[]} />
+  return <PortfolioContent projects={publishedProjects} />
 }

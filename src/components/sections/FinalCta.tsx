@@ -9,7 +9,7 @@ export default function FinalCta() {
   const t = useTranslations('finalCta')
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#0B0F14] py-24 sm:py-28">
+    <section className="relative isolate overflow-hidden bg-[#0B0F14] py-20 sm:py-24">
       <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(11,15,20,0.88)_0%,rgba(11,15,20,0.76)_38%,rgba(11,15,20,0.58)_65%,rgba(11,15,20,0.72)_100%)] z-10" />
         <div className="absolute inset-x-0 bottom-0 h-[42vh] bg-gradient-to-t from-[#0B0F14] via-[#0B0F14]/90 to-transparent z-10" />

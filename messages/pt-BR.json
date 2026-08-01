@@ -38,21 +38,16 @@
     "menuTitle": "Menu de Navegação"
   },
   "hero": {
-    "badge": "Parceiro Tech Global",
-    "title": "Ascend",
-    "titleHighlight": "Tech Global",
-    "subtitle": "Transformamos processos manuais em sistemas automatizados que aumentam a eficiência e escalam o seu negócio.",
-    "description": "Automação, inteligência artificial e desenvolvimento sob medida para empresas que querem crescer sem aumentar complexidade operacional.",
-    "cta": "Solicitar Diagnóstico Gratuito",
-    "ctaSecondary": "Falar com especialista",
-    "trustLabel": "Soluções com visão de produto, operação e escala.",
-    "trustDescription": "Tecnologia aplicada para reduzir retrabalho, organizar processos e acelerar crescimento.",
-    "stat1Value": "50+",
-    "stat1Label": "Projetos",
-    "stat2Value": "30+",
-    "stat2Label": "Clientes",
-    "stat3Value": "5+",
-    "stat3Label": "Anos de experiência"
+    "badge": "Engenharia de Software & Soluções Corporativas",
+    "title": "Engenharia de Software, Cibersegurança e IA para",
+    "titleHighlight": "Empresas.",
+    "subtitle": "Desenvolvemos softwares sob medida, inteligência artificial privada e soluções em cibersegurança para operações que exigem eficiência, proteção de dados e escala.",
+    "description": "Automação de processos, sistemas corporativos e cibersegurança avançada com arquitetura escalável e foco em resultado.",
+    "cta": "Falar no WhatsApp Agora",
+    "ctaSecondary": "Ver Projetos & Portfólio",
+    "bullet1": "Softwares & Sistemas Sob Medida",
+    "bullet2": "Ascend Sentinel (Cibersegurança)",
+    "bullet3": "Inteligência Artificial Privada"
   },
   "problemSolution": {
     "problemEyebrow": "O Desafio",

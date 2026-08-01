@@ -132,7 +132,7 @@ export default function Services({ services }: { services?: Service[] }) {
         }))
 
   return (
-    <section className="section-shell bg-[#0B0F14]  py-24 sm:py-28">
+    <section className="section-shell bg-[#0B0F14] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -155,7 +155,7 @@ export default function Services({ services }: { services?: Service[] }) {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-60px' }}
-          className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-4"
+          className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4"
         >
           {items.map(({ icon: Icon, first, last, description }) => (
             <motion.article
