@@ -5,7 +5,7 @@ import { Server, ShieldCheck, Zap } from 'lucide-react'
 
 export default function Authority() {
   return (
-    <section className="section-shell bg-[linear-gradient(to_bottom,#0B0F14_0%,#0F1720_8%,#0F1720_92%,#0B0F14_100%)] relative py-20 sm:py-28">
+    <section className="section-shell bg-[linear-gradient(to_bottom,#0B0F14_0%,#0F1720_8%,#0F1720_92%,#0B0F14_100%)] relative py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
         
         <h2 className="section-title mt-6 max-w-3xl mx-auto text-4xl">
@@ -15,24 +15,24 @@ export default function Authority() {
           Pare de improvisar com soluções frágeis. Trabalhe com uma base sólida, segura e escalável.
         </p>
 
-        <div className="grid gap-6 sm:grid-cols-3 mt-16">
+        <div className="grid gap-6 sm:grid-cols-3 mt-12">
           {[
             {
               icon: Zap,
-              metric: '99.9%',
-              label: 'Uptime e Disponibilidade',
+              metric: 'Arquitetura',
+              label: 'Pensada para evolução',
               desc: 'Infraestrutura estável que mantém sua operação rodando sem interrupções.'
             },
             {
               icon: ShieldCheck,
-              metric: 'Criptografia',
-              label: 'End-to-End',
+              metric: 'Segurança',
+              label: 'Incorporada desde o início',
               desc: 'Seus dados protegidos com padrão de segurança de nível global.'
             },
             {
               icon: Server,
-              metric: '< 50ms',
-              label: 'Latência de Integração',
+              metric: 'Governança',
+              label: 'Visibilidade para decidir',
               desc: 'Comunicação em tempo real entre sistemas, sem gargalos.'
             }
           ].map((item, i) => (

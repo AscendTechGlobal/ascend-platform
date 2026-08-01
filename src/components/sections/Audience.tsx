@@ -11,7 +11,7 @@ export default function Audience() {
   const closingLine = t('closingLine')
 
   return (
-    <section className="section-shell py-24 sm:py-28">
+    <section className="section-shell py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -26,7 +26,7 @@ export default function Audience() {
           </p>
         </motion.div>
 
-        <div className="mt-14 grid gap-4 md:grid-cols-3 max-w-5xl mx-auto">
+        <div className="mt-12 grid gap-4 md:grid-cols-3 max-w-5xl mx-auto">
           {items.map((item, i) => {
             const isFeatured = i === 1
             return (
@@ -74,9 +74,9 @@ export default function Audience() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.5, delay: 0.35 }}
-            className="mt-10 text-xl sm:text-2xl font-bold tracking-tight text-white text-center max-w-5xl mx-auto"
+            className="mt-8 text-xl sm:text-2xl font-bold tracking-tight text-white text-center max-w-5xl mx-auto"
           >
-            Se você se identificou com isso, sua operação já está no limite.
+            {closingLine}
           </motion.p>
         )}
       </div>

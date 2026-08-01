@@ -1,0 +1,1 @@
+export default function Pagination({ total }: { total: number }) { return <div className="mt-10 flex items-center justify-between border-t border-white/8 pt-6 text-sm text-white/44"><span>{total} artigos disponíveis</span><span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-white/62">Página 1 de 1</span></div> }

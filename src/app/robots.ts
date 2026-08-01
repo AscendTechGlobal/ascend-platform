@@ -1,17 +1,16 @@
 import { MetadataRoute } from 'next'
+import { siteConfig } from '@/data/site'
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = 'https://ascendtechglobal.com'
-
   return {
     rules: [
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin/', '/api/'],
+        disallow: ['/api/', '/admin/', '/_next/'],
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
+    sitemap: `${siteConfig.url}/sitemap.xml`,
+    host: siteConfig.url,
   }
 }

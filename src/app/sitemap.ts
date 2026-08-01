@@ -1,60 +1,50 @@
 import { MetadataRoute } from 'next'
-import { createClient } from '@/lib/supabase/server'
+import { siteConfig } from '@/data/site'
+import { projects } from '@/data/projects'
+import { getPublishedArticles } from '@/lib/cms/articles'
 
-const BASE_URL = 'https://ascendtechglobal.com'
 const LOCALES = ['pt-BR', 'en', 'es'] as const
 
 function localeUrls(path: string) {
   return LOCALES.map((locale) => ({
-    url: `${BASE_URL}/${locale}${path}`,
-    lastModified: new Date(),
+    url: `${siteConfig.url}/${locale}${path}`,
     changeFrequency: 'monthly' as const,
     priority: path === '' ? 1.0 : 0.8,
   }))
 }
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const supabase = await createClient()
+export const revalidate = 300
 
-  // Static pages
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     ...localeUrls(''),
     ...localeUrls('/servicos'),
     ...localeUrls('/portfolio'),
-    ...localeUrls('/blog'),
     ...localeUrls('/sobre'),
     ...localeUrls('/contato'),
+    ...localeUrls('/blog'),
   ]
 
-  // Dynamic blog posts
-  const { data: posts } = await supabase
-    .from('blog_posts')
-    .select('slug, updated_at')
-    .eq('published', true)
+  const portfolioRoutes: MetadataRoute.Sitemap = projects
+    .filter((project) => project.published)
+    .flatMap((project) =>
+      LOCALES.map((locale) => ({
+        url: `${siteConfig.url}/${locale}/portfolio/${project.slug}`,
+        lastModified: new Date(project.updated_at ?? project.created_at),
+        changeFrequency: 'monthly' as const,
+        priority: 0.7,
+      })),
+    )
 
-  const blogRoutes: MetadataRoute.Sitemap = (posts ?? []).flatMap((post) =>
+  const blogArticles = await getPublishedArticles()
+  const blogRoutes: MetadataRoute.Sitemap = blogArticles.flatMap((article) =>
     LOCALES.map((locale) => ({
-      url: `${BASE_URL}/${locale}/blog/${post.slug}`,
-      lastModified: new Date(post.updated_at ?? new Date()),
-      changeFrequency: 'weekly' as const,
-      priority: 0.7,
-    })),
-  )
-
-  // Dynamic portfolio projects
-  const { data: projects } = await supabase
-    .from('projects')
-    .select('slug, updated_at')
-    .eq('published', true)
-
-  const portfolioRoutes: MetadataRoute.Sitemap = (projects ?? []).flatMap((project) =>
-    LOCALES.map((locale) => ({
-      url: `${BASE_URL}/${locale}/portfolio/${project.slug}`,
-      lastModified: new Date(project.updated_at ?? new Date()),
+      url: `${siteConfig.url}/${locale}/blog/${article.slug}`,
+      lastModified: new Date(article.updatedAt),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
   )
 
-  return [...staticRoutes, ...blogRoutes, ...portfolioRoutes]
+  return [...staticRoutes, ...portfolioRoutes, ...blogRoutes]
 }

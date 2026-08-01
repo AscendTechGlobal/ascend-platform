@@ -1,6 +1,7 @@
 'use client'
 
 import { Link } from '@/i18n/navigation'
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import {
   Mail,
@@ -9,41 +10,24 @@ import {
   Instagram,
   Github,
   MessageCircle,
+  ExternalLink,
+  ShieldCheck,
+  Sparkles,
 } from 'lucide-react'
 import { useTranslations } from '@/lib/i18n'
-import type { SiteSettings } from '@/types'
 import BrandWordmark from '@/components/layout/BrandWordmark'
+import { siteConfig } from '@/data/site'
 import {
   formatWhatsAppLink,
   normalizeEmail,
   normalizeExternalUrl,
   normalizePhone,
-  normalizeText,
 } from '@/lib/utils'
 
 type SocialItem = {
   icon: typeof Linkedin
   label: string
   href: string
-}
-
-function ArrowUpIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M12 19V5" />
-      <path d="M5 12l7-7 7 7" />
-    </svg>
-  )
 }
 
 function getMailtoHref(email: string) {
@@ -80,7 +64,7 @@ function FooterLink({
   children: React.ReactNode
   external?: boolean
 }) {
-  const classes = 'text-sm text-white/58 transition-colors duration-200 hover:text-white'
+  const classes = 'text-sm text-white/58 transition-colors duration-200 hover:text-white inline-flex items-center gap-1.5'
 
   if (external) {
     return (
@@ -111,15 +95,13 @@ function WhatsAppFAB({ ariaLabel, href }: { ariaLabel: string; href: string }) {
   )
 }
 
-export function Footer({ settings }: { settings?: SiteSettings | null }) {
-  const currentYear = new Date().getFullYear()
+export function Footer() {
   const t = useTranslations('footer')
-  const email = normalizeEmail(settings?.email) || 'contato@ascendtech.com.br'
-  const phone = normalizePhone(settings?.phone) || '+55 (11) 9 0000-0000'
-  const whatsappNumber = normalizePhone(settings?.whatsapp_number) || '5511900000000'
-  const whatsappHref = formatWhatsAppLink(whatsappNumber)
-  const footerText = normalizeText(settings?.footer_text)
-  const social = settings?.social_links ?? {}
+  const email = normalizeEmail(siteConfig.email) || 'contato@ascendtechglobal.com'
+  const phone = normalizePhone(siteConfig.phone)
+  const whatsappNumber = normalizePhone(siteConfig.whatsappNumber)
+  const whatsappHref = whatsappNumber ? formatWhatsAppLink(whatsappNumber, siteConfig.whatsappDefaultMessage) : ''
+  const social = siteConfig.socialLinks
 
   const contato = [
     {
@@ -127,17 +109,17 @@ export function Footer({ settings }: { settings?: SiteSettings | null }) {
       label: email,
       href: getMailtoHref(email),
     },
-    {
+    ...(phone ? [{
       icon: Phone,
       label: phone,
       href: getPhoneHref(phone),
-    },
-    {
+    }] : []),
+    ...(whatsappNumber ? [{
       icon: MessageCircle,
       label: 'WhatsApp',
       href: whatsappHref,
       whatsapp: true,
-    },
+    }] : []),
   ]
 
   const redes = [
@@ -159,22 +141,21 @@ export function Footer({ settings }: { settings?: SiteSettings | null }) {
   ].filter((item): item is SocialItem => Boolean(item.href))
 
   const empresa = [
-    { label: t('links.about'), href: '/sobre' },
-    { label: t('links.services'), href: '/servicos' },
-    { label: t('links.portfolio'), href: '/portfolio' },
-    { label: t('links.blog'), href: '/blog' },
+    { label: t('links.about'), href: '/sobre', external: false },
+    { label: t('links.services'), href: '/servicos', external: false },
+    { label: t('links.blog'), href: '/blog', external: false },
   ]
 
   const servicos = [
-    { label: t('serviceLinks.consulting'), href: '/servicos#consulting' },
-    { label: t('serviceLinks.software'), href: '/servicos#software' },
+    { label: t('serviceLinks.consulting'), href: '/servicos#automation' },
+    { label: t('serviceLinks.software'), href: '/servicos#systems' },
     { label: t('serviceLinks.cyber'), href: '/servicos#cybersecurity' },
-    { label: t('serviceLinks.cloud'), href: '/servicos#cloud' },
+    { label: t('serviceLinks.cloud'), href: '/servicos#integrations' },
   ]
 
   return (
     <>
-      <WhatsAppFAB ariaLabel={t('whatsappAria')} href={whatsappHref} />
+      {whatsappNumber && <WhatsAppFAB ariaLabel={t('whatsappAria')} href={whatsappHref} />}
 
       <footer className="relative bg-[#0B0F14] overflow-hidden pb-6 pt-10 text-white">
 
@@ -187,11 +168,9 @@ export function Footer({ settings }: { settings?: SiteSettings | null }) {
               className="mb-12 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"
             >
               <div>
-                <Link href="/" className="inline-flex items-center gap-3 select-none">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/12 bg-[linear-gradient(135deg,rgba(255,255,255,0.15),rgba(255,255,255,0.04)),linear-gradient(135deg,#3B82F6_0%,#2563eb_52%,#b45309_100%)] text-white shadow-[0_12px_30px_rgba(88,28,135,0.22)]">
-                    <ArrowUpIcon className="h-5 w-5" />
-                  </span>
-                  <BrandWordmark className="text-xl" />
+                <Link href="/" className="inline-flex items-center gap-4 select-none">
+                  <Image src="/file_000.png" alt="Ascend Tech Global" width={128} height={160} className="h-16 w-auto object-contain" />
+                  <BrandWordmark className="text-2xl" />
                 </Link>
 
                 <p className="mt-4 max-w-md text-sm leading-7 text-white/58">
@@ -209,6 +188,22 @@ export function Footer({ settings }: { settings?: SiteSettings | null }) {
               </div>
             </motion.div>
 
+            <section className="mb-10 border-t border-white/8 pt-8" aria-labelledby="platforms-title">
+              <h3 id="platforms-title" className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-white/42">
+                Nossas Plataformas
+              </h3>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <a href={siteConfig.sentinelUrl} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 transition-colors duration-200 hover:border-white/18 hover:bg-white/[0.06]">
+                  <span className="flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-300"><ShieldCheck className="h-4 w-4" /></span><span className="text-sm font-medium text-white/82">Ascend Sentinel</span></span>
+                  <ExternalLink className="h-4 w-4 text-white/38 transition-colors group-hover:text-white/70" />
+                </a>
+                <a href={siteConfig.aiUrl} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 transition-colors duration-200 hover:border-white/18 hover:bg-white/[0.06]">
+                  <span className="flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-500/25 bg-cyan-500/10 text-cyan-300"><Sparkles className="h-4 w-4" /></span><span className="text-sm font-medium text-white/82">Ascend AI</span></span>
+                  <ExternalLink className="h-4 w-4 text-white/38 transition-colors group-hover:text-white/70" />
+                </a>
+              </div>
+            </section>
+
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -220,7 +215,10 @@ export function Footer({ settings }: { settings?: SiteSettings | null }) {
                 <ul className="flex flex-col gap-3">
                   {empresa.map((item) => (
                     <li key={item.href}>
-                      <FooterLink href={item.href}>{item.label}</FooterLink>
+                      <FooterLink href={item.href} external={item.external}>
+                        <span>{item.label}</span>
+                        {item.external && <ExternalLink size={12} className="opacity-70" />}
+                      </FooterLink>
                     </li>
                   ))}
                 </ul>
@@ -276,11 +274,22 @@ export function Footer({ settings }: { settings?: SiteSettings | null }) {
 
             <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/8 pt-6 text-center sm:flex-row sm:text-left">
               <p className="text-xs text-white/34">
-                {footerText || `© ${currentYear} Ascend Tech Global. ${t('copyright')}`}
+                {siteConfig.footerText}
               </p>
               <p className="text-xs text-white/34">
                 {t('madeBy')} <span className="font-medium text-white/62">{t('madeByHighlight')}</span>
               </p>
+            </div>
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-white/34 sm:justify-start">
+              <span>CNPJ: {siteConfig.cnpj}</span>
+              <span aria-hidden>•</span>
+              <span>Política de Privacidade</span>
+              <span aria-hidden>•</span>
+              <span>Política de Cookies</span>
+              <span aria-hidden>•</span>
+              <span>LGPD</span>
+              <span aria-hidden>•</span>
+              <span>Termos de Uso</span>
             </div>
         </div>
       </footer>

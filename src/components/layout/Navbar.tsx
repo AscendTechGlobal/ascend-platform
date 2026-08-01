@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { Menu } from 'lucide-react'
+import { Menu, ExternalLink } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
@@ -42,12 +42,11 @@ export function Navbar() {
   const t = useTranslations('nav')
 
   const navLinks = [
-    { label: t('home'), href: '/' as const },
-    { label: t('about'), href: '/sobre' as const },
-    { label: t('services'), href: '/servicos' as const },
-    { label: t('portfolio'), href: '/portfolio' as const },
-    { label: t('blog'), href: '/blog' as const },
-    { label: t('contact'), href: '/contato' as const },
+    { label: t('home'), href: '/', external: false },
+    { label: t('about'), href: '/sobre', external: false },
+    { label: t('services'), href: '/servicos', external: false },
+    { label: t('blog'), href: '/blog', external: false },
+    { label: t('contact'), href: '/contato', external: false },
   ]
 
   useEffect(() => {
@@ -80,27 +79,44 @@ export function Navbar() {
         <Logo />
 
         <nav className="hidden items-center gap-1 rounded-full border border-white/8 bg-white/[0.03] p-1 md:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={[
-                'relative rounded-full px-4 py-2 text-sm font-medium tracking-[-0.01em] transition-all duration-200',
-                isActive(link.href)
-                  ? 'text-white'
-                  : 'text-white/58 hover:text-white',
-              ].join(' ')}
-            >
-              {isActive(link.href) && (
-                <motion.span
-                  layoutId="nav-active-pill"
-                  className="absolute inset-0 rounded-full border border-white/10 bg-white/[0.08]"
-                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                />
-              )}
-              <span className="relative z-10">{link.label}</span>
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            if (link.external) {
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium tracking-[-0.01em] text-white/58 transition-all duration-200 hover:text-white"
+                >
+                  <span>{link.label}</span>
+                  <ExternalLink size={12} className="opacity-70" />
+                </a>
+              )
+            }
+
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={[
+                  'relative rounded-full px-4 py-2 text-sm font-medium tracking-[-0.01em] transition-all duration-200',
+                  isActive(link.href)
+                    ? 'text-white'
+                    : 'text-white/58 hover:text-white',
+                ].join(' ')}
+              >
+                {isActive(link.href) && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    className="absolute inset-0 rounded-full border border-white/10 bg-white/[0.08]"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  />
+                )}
+                <span className="relative z-10">{link.label}</span>
+              </Link>
+            )
+          })}
         </nav>
 
         <div className="flex items-center gap-3">
@@ -108,8 +124,8 @@ export function Navbar() {
             <LanguageSwitcher />
           </div>
 
-          <Link href="/login" className="hidden md:block">
-            <span className="btn-blue rounded-2xl px-5 py-2.5 text-sm">{t('login')}</span>
+          <Link href="/contato" className="hidden md:block">
+            <span className="btn-blue rounded-2xl px-5 py-2.5 text-sm">{t('contact')}</span>
           </Link>
 
           <div className="md:hidden">
@@ -138,21 +154,39 @@ export function Navbar() {
                 </SheetHeader>
 
                 <nav className="flex flex-col gap-2 p-4">
-                  {navLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setMobileOpen(false)}
-                      className={[
-                        'rounded-2xl border px-4 py-3 text-sm font-medium transition-all duration-200',
-                        isActive(link.href)
-                          ? 'border-white/12 bg-white/[0.08] text-white'
-                          : 'border-transparent bg-white/[0.02] text-white/62 hover:border-white/10 hover:bg-white/[0.05] hover:text-white',
-                      ].join(' ')}
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
+                  {navLinks.map((link) => {
+                    if (link.external) {
+                      return (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setMobileOpen(false)}
+                          className="flex items-center justify-between rounded-2xl border border-transparent bg-white/[0.02] px-4 py-3 text-sm font-medium text-white/62 transition-all duration-200 hover:border-white/10 hover:bg-white/[0.05] hover:text-white"
+                        >
+                          <span>{link.label}</span>
+                          <ExternalLink size={14} />
+                        </a>
+                      )
+                    }
+
+                    return (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setMobileOpen(false)}
+                        className={[
+                          'rounded-2xl border px-4 py-3 text-sm font-medium transition-all duration-200',
+                          isActive(link.href)
+                            ? 'border-white/12 bg-white/[0.08] text-white'
+                            : 'border-transparent bg-white/[0.02] text-white/62 hover:border-white/10 hover:bg-white/[0.05] hover:text-white',
+                        ].join(' ')}
+                      >
+                        {link.label}
+                      </Link>
+                    )
+                  })}
                 </nav>
 
                 <div className="px-4 pb-3">
@@ -160,9 +194,9 @@ export function Navbar() {
                 </div>
 
                 <div className="px-4 pb-6">
-                  <Link href="/login" onClick={() => setMobileOpen(false)} className="block">
+                  <Link href="/contato" onClick={() => setMobileOpen(false)} className="block">
                     <span className="btn-blue flex w-full rounded-2xl px-5 py-3 text-sm">
-                      {t('login')}
+                      {t('contact')}
                     </span>
                   </Link>
                 </div>

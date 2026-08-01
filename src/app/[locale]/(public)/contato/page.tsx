@@ -1,9 +1,7 @@
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
 import ContatoContent from './_content'
-import { getSiteSettings } from '@/lib/site-settings'
-
-export const dynamic = 'force-dynamic'
+import { siteConfig } from '@/data/site'
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -11,7 +9,7 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  const baseUrl = 'https://ascendtechglobal.com'
+  const baseUrl = siteConfig.url
   const url = `${baseUrl}/${locale}/contato`
   const title = 'Contato | Ascend Tech Global'
   const description =
@@ -33,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       url,
-      siteName: 'Ascend Tech Global',
+      siteName: siteConfig.name,
       locale,
       type: 'website',
     },
@@ -50,7 +48,6 @@ export default async function ContatoPage({
 }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
-  const settings = await getSiteSettings()
 
-  return <ContatoContent settings={settings} />
+  return <ContatoContent />
 }

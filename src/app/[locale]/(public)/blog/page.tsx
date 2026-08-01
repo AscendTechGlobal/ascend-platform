@@ -1,64 +1,20 @@
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
-import { createClient } from '@/lib/supabase/server'
-import BlogContent from './_content'
-import type { BlogPost } from '@/types'
+import { buildBlogArchiveMetadata } from '@/components/blog/seo'
+import { getPublishedArticles } from '@/lib/cms/articles'
+import { getPublishedCategories } from '@/lib/cms/categories'
+import { getPublishedTags } from '@/lib/cms/tags'
+import BlogHero from '@/components/blog/BlogHero'
+import FeaturedArticle from '@/components/blog/FeaturedArticle'
+import BlogArticleList from '@/components/blog/BlogArticleList'
+import NewsletterCTA from '@/components/blog/NewsletterCTA'
 
-type Props = {
-  params: Promise<{ locale: string }>
-}
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> { const { locale } = await params; return buildBlogArchiveMetadata({ locale }) }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params
-  const baseUrl = 'https://ascendtechglobal.com'
-  const url = `${baseUrl}/${locale}/blog`
-  const title = 'Blog | Ascend Tech Global'
-  const description =
-    'Artigos sobre automação, inteligência artificial, desenvolvimento de sistemas e estratégias para empresas que querem crescer com tecnologia.'
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: {
-        'pt-BR': `${baseUrl}/pt-BR/blog`,
-        en: `${baseUrl}/en/blog`,
-        es: `${baseUrl}/es/blog`,
-        'x-default': `${baseUrl}/pt-BR/blog`,
-      },
-    },
-    openGraph: {
-      title,
-      description,
-      url,
-      siteName: 'Ascend Tech Global',
-      locale,
-      type: 'website',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-    },
-  }
-}
-
-export default async function BlogPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
+export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
-
-  const supabase = await createClient()
-  const { data } = await supabase
-    .from('blog_posts')
-    .select('*')
-    .eq('published', true)
-    .order('featured', { ascending: false })
-    .order('created_at', { ascending: false })
-
-  return <BlogContent posts={(data ?? []) as BlogPost[]} />
+  const [articles, categories, tags] = await Promise.all([getPublishedArticles(), getPublishedCategories(), getPublishedTags()])
+  const featured = articles.find((article) => article.featured) ?? articles[0]
+  return <><BlogHero />{featured ? <section className="px-4 pb-6 sm:px-6 lg:px-8"><div className="mx-auto max-w-7xl"><FeaturedArticle article={featured} /></div></section> : null}<BlogArticleList articles={featured ? articles.filter((article) => article.id !== featured.id) : articles} categories={categories.map((category) => category.name)} tags={tags.map((tag) => tag.name)} /><NewsletterCTA /></>
 }

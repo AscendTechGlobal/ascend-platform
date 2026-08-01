@@ -1,17 +1,13 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import './globals.css'
 import { Toaster } from '@/components/ui/sonner'
 import { getLocale } from 'next-intl/server'
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-})
+import Analytics from '@/components/analytics/Analytics'
+import CookieConsent from '@/components/analytics/CookieConsent'
+import { siteConfig } from '@/data/site'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://ascendtechglobal.com'),
+  metadataBase: new URL(siteConfig.url),
   title: {
     default: 'Ascend Tech Global',
     template: '%s | Ascend Tech Global',
@@ -20,8 +16,6 @@ export const metadata: Metadata = {
     'Automação, inteligência artificial e desenvolvimento de sistemas para empresas que querem crescer com eficiência, controle e escala.',
   icons: {
     icon: '/favicon.ico',
-    shortcut: '/favicon-16x16.png',
-    apple: '/apple-touch-icon.png',
   },
   openGraph: {
     type: 'website',
@@ -31,9 +25,11 @@ export const metadata: Metadata = {
       'Automação, inteligência artificial e desenvolvimento de sistemas para empresas que querem crescer com eficiência, controle e escala.',
     url: 'https://ascendtechglobal.com',
     locale: 'pt_BR',
+    images: [{ url: '/file_000.png', width: 1200, height: 630, alt: 'Ascend Tech Global' }],
   },
   twitter: {
     card: 'summary_large_image',
+    images: ['/file_000.png'],
     title: 'Ascend Tech Global',
     description:
       'Automação, inteligência artificial e desenvolvimento de sistemas para empresas que querem crescer com eficiência, controle e escala.',
@@ -48,6 +44,12 @@ export const metadata: Metadata = {
       'max-image-preview': 'large',
       'max-snippet': -1,
     },
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
   },
 }
 
@@ -68,10 +70,11 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${inter.variable} dark`}
+      className="dark"
       suppressHydrationWarning
     >
       <body className="space-bg min-h-screen antialiased">
+        <a href="#main-content" className="skip-link">Pular para o conteúdo principal</a>
         {children}
         <Toaster
           theme="dark"
@@ -83,6 +86,8 @@ export default async function RootLayout({
             },
           }}
         />
+        <CookieConsent />
+        <Analytics />
       </body>
     </html>
   )

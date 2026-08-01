@@ -26,7 +26,7 @@ const steps = [
 
 export default function ProcessSteps() {
   return (
-    <section className="section-shell bg-[#0B0F14] relative py-20 sm:py-28 overflow-hidden">
+    <section className="section-shell bg-[#0B0F14] relative py-16 sm:py-20 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         <motion.div 
@@ -34,7 +34,7 @@ export default function ProcessSteps() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center max-w-2xl mx-auto mb-20"
+          className="text-center max-w-2xl mx-auto mb-14"
         >
           
           <h2 className="section-title mt-6 text-4xl">Do zero à <span className="highlight">Escala</span> em 3 passos</h2>
@@ -44,7 +44,7 @@ export default function ProcessSteps() {
           {/* Connecting Line */}
           <div className="absolute top-12 left-[28px] md:left-1/2 md:-translate-x-1/2 w-0.5 h-[calc(100%-100px)] bg-gradient-to-b from-blue-500/0 via-blue-500/20 to-blue-500/0 hidden sm:block" />
 
-          <div className="space-y-12 md:space-y-24">
+          <div className="space-y-10 md:space-y-16">
             {steps.map((step, index) => (
               <motion.div 
                 key={index}
@@ -52,7 +52,7 @@ export default function ProcessSteps() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-100px' }}
                 transition={{ duration: 0.6 }}
-                className={`relative flex flex-col md:flex-row items-start md:items-center gap-8 md:gap-16 ${index % 2 === 1 ? 'md:flex-row-reverse' : ''}`}
+                className={`relative flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-12 ${index % 2 === 1 ? 'md:flex-row-reverse' : ''}`}
               >
                 
                 {/* Text Content */}

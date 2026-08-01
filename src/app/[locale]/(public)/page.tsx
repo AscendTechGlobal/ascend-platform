@@ -1,37 +1,36 @@
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
-import { createClient } from '@/lib/supabase/server'
 import Hero from '@/components/sections/Hero'
 import PainPoints from '@/components/sections/PainPoints'
 import Services from '@/components/sections/Services'
+import HomePortfolio from '@/components/sections/HomePortfolio'
 import SystemsVisual from '@/components/sections/SystemsVisual'
 import ProcessSteps from '@/components/sections/ProcessSteps'
 import Authority from '@/components/sections/Authority'
 import Audience from '@/components/sections/Audience'
 import FinalCta from '@/components/sections/FinalCta'
-import type { Service } from '@/types'
-import { getSiteSettings } from '@/lib/site-settings'
-
-export const dynamic = 'force-dynamic'
+import { services } from '@/data/services'
+import { siteConfig } from '@/data/site'
 
 type Props = {
   params: Promise<{ locale: string }>
 }
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  const baseUrl = 'https://ascendtechglobal.com'
+  const baseUrl = siteConfig.url
   const url = `${baseUrl}/${locale}`
 
   const titles: Record<string, string> = {
-    'pt-BR': 'Ascend Tech Global | Automação, IA e Sistemas Sob Medida',
-    en: 'Ascend Tech Global | Automation, AI and Custom Software',
-    es: 'Ascend Tech Global | Automatización, IA y Software a Medida',
+    'pt-BR': 'Ascend Tech Global | Engenharia de Software, Cibersegurança & IA',
+    en: 'Ascend Tech Global | Software Engineering, Cybersecurity & AI',
+    es: 'Ascend Tech Global | Ingeniería de Software, Ciberseguridad e IA',
   }
   const descriptions: Record<string, string> = {
     'pt-BR':
-      'Automação, inteligência artificial e desenvolvimento de sistemas para empresas que querem crescer com eficiência, controle e escala.',
-    en: 'Automation, artificial intelligence and software development for businesses that want to grow with efficiency, control and scale.',
-    es: 'Automatización, inteligencia artificial y desarrollo de sistemas para empresas que quieren crecer con eficiencia, control y escala.',
+      'Engenharia de software sob medida, cibersegurança avançada e inteligência artificial para empresas que buscam eficiência, proteção e alta performance.',
+    en: 'Custom software engineering, advanced cybersecurity, and artificial intelligence for companies seeking efficiency, security, and high performance.',
+    es: 'Ingeniería de software a medida, ciberseguridad avanzada e inteligencia artificial para empresas que buscan eficiencia, protección y alto rendimiento.',
   }
 
   const title = titles[locale] ?? titles['pt-BR']
@@ -53,7 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       url,
-      siteName: 'Ascend Tech Global',
+      siteName: siteConfig.name,
       locale,
       type: 'website',
     },
@@ -62,18 +61,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
     },
-  }
-}
-async function getData() {
-  const supabase = await createClient()
-  const { data } = await supabase
-    .from('services')
-    .select('*')
-    .eq('published', true)
-    .order('order_index', { ascending: true })
-
-  return {
-    services: (data ?? []) as Service[],
   }
 }
 
@@ -85,19 +72,15 @@ export default async function HomePage({
   const { locale } = await params
   setRequestLocale(locale)
 
-  const [{ services }, settings] = await Promise.all([
-    getData(),
-    getSiteSettings(),
-  ])
-
   const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Ascend Tech Global',
-    url: 'https://ascendtechglobal.com',
-    logo: 'https://ascendtechglobal.com/favicon.ico',
+    '@id': `${siteConfig.url}/#organization`,
+    name: siteConfig.name,
+    url: siteConfig.url,
+    logo: `${siteConfig.url}/file_000.png`,
     description:
-      'Automação, inteligência artificial e desenvolvimento de sistemas para empresas que querem crescer com eficiência, controle e escala.',
+      'Engenharia de software sob medida, cibersegurança avançada e inteligência artificial para empresas.',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Porto Alegre',
@@ -110,16 +93,41 @@ export default async function HomePage({
       availableLanguage: ['Portuguese', 'English', 'Spanish'],
     },
     sameAs: [
-      settings?.social_links?.linkedin ?? '',
-      settings?.social_links?.instagram ?? '',
+      siteConfig.socialLinks.linkedin,
+      siteConfig.socialLinks.instagram,
     ].filter(Boolean),
+  }
+
+  const professionalServiceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': `${siteConfig.url}/#service`,
+    name: siteConfig.name,
+    url: siteConfig.url,
+    image: `${siteConfig.url}/file_000.png`,
+    telephone: siteConfig.phone,
+    email: siteConfig.email,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Porto Alegre',
+      addressRegion: 'RS',
+      addressCountry: 'BR',
+    },
+    areaServed: ['Brasil', 'Global'],
+    parentOrganization: {
+      '@id': `${siteConfig.url}/#organization`,
+    },
   }
 
   const websiteSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Ascend Tech Global',
-    url: 'https://ascendtechglobal.com',
+    '@id': `${siteConfig.url}/#website`,
+    name: siteConfig.name,
+    url: siteConfig.url,
+    publisher: {
+      '@id': `${siteConfig.url}/#organization`,
+    },
   }
 
   return (
@@ -130,10 +138,14 @@ export default async function HomePage({
       />
       <script
         type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalServiceSchema) }}
+      />
+      <script
+        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
       />
       <section id="hero">
-        <Hero settings={settings} />
+        <Hero />
       </section>
 
       <section id="pain-points">
@@ -142,6 +154,10 @@ export default async function HomePage({
 
       <section id="services">
         <Services services={services} />
+      </section>
+
+      <section id="portfolio-cases">
+        <HomePortfolio />
       </section>
 
       <section id="systems-visual">

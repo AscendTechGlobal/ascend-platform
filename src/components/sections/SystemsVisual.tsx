@@ -6,7 +6,7 @@ import { ArrowRight } from 'lucide-react'
 
 export default function SystemsVisual() {
   return (
-    <section className="relative py-24 sm:py-36 overflow-hidden bg-[#0B0F14]">
+    <section className="relative py-20 sm:py-28 overflow-hidden bg-[#0B0F14]">
       
       {/* 1. Background Video with precise positioning to respect container indent and fix zoom/resolution */}
       <div className="absolute inset-0 w-full h-full flex justify-center pointer-events-none z-0">
@@ -48,7 +48,7 @@ export default function SystemsVisual() {
               Menos esforço manual, mais controle, mais resultado.
             </p>
 
-            <div className="mt-12">
+            <div className="mt-10">
               <Link href="/contato" className="btn-blue w-fit rounded-full px-8 py-4 text-sm font-bold uppercase tracking-wide inline-flex items-center">
                 Estruturar Minha Base
                 <ArrowRight className="h-4 w-4 ml-2" />
